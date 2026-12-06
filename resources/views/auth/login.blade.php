@@ -11,7 +11,7 @@
 <title>Masuk — inChurch</title>
 <link rel="icon" href="{{ asset('assets/v2/favicon-64.png') }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ asset('assets/img/logo_inch.png') }}">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/v2/app.css') }}?v=9">
 <style>
   body { background: var(--bg, #f5f7fa); }
@@ -50,7 +50,7 @@
 <div class="lg">
   <main class="lg-main">
     <div class="lg-box">
-      <a class="lg-logo" href="{{ url('webinchurch/') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="28" height="30">inChurch</a>
+      <a class="lg-logo" href="{{ url('webinchurch/') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="28" height="30">@include('v2._brand')</a>
       <div>
         <h1>Selamat datang kembali</h1>
         <p class="muted" style="margin-top:6px">Masuk untuk melihat renungan, acara, dan data jemaat gereja Anda.</p>

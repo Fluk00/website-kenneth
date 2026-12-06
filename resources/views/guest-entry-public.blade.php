@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#001f3d">
 <title>Selamat datang — inChurch</title>
 <link rel="icon" href="{{ asset('assets/v2/favicon-64.png') }}" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/v2/app.css') }}?v=9">
 <style>
   body { background: var(--bg, #f5f7fa); }
@@ -22,7 +22,7 @@
 </head>
 <body>
 <main class="gp"><div class="gp-box">
-  <div class="gp-logo"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="28" height="30">inChurch</div>
+  <div class="gp-logo"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="28" height="30">@include('v2._brand')</div>
   <div>
     <h1>Selamat datang!</h1>
     <p class="muted" style="margin-top:6px">Terima kasih sudah beribadah bersama kami. Isi data singkat ini supaya kami bisa mengenal dan menyapa Anda.</p>

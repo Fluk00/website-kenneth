@@ -45,6 +45,7 @@ $menu = explode(",", $menu[0]->listmenu);
                                 <a href="{{ url('myprofile') }}">
                                     <p class="mb-1">{{ Auth::guard('admin')->user()->namemember ??
                                         Auth::guard('admin')->user()->name ?? '' }}</p>
+                                    @if (trim((string) session('namechurch', '')) !== '')<p class="mb-1 size-12">{{ session('namechurch') }}</p>@endif
 
                                     <p class="text-muted size-12">20.12.001</p>
                                 </a>

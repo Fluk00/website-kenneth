@@ -2,6 +2,8 @@
 @php
   $__u = Auth::guard('admin')->user();
   $__nama = trim($__u->namemember ?? $__u->username ?? '');
+  // Nama gereja dari sp_login('sel_version') saat login (LoginController@adminLogin)
+  $__gereja = trim((string) session('namechurch', ''));
   // Akun login hanya menyimpan nama file foto (mis. 65ab12.png) di public/img/profile/ (lihat MyProfileController@picturestore)
   // fotoSaya (dari sel_profile, lewat shareFoto) adalah sumber utama; foto di akun login hanya cadangan bila fotoSaya tidak dibagikan.
   // Dengan begitu akun tanpa foto selalu tampil inisial, tidak berganti-ganti dengan gambar bawaan.
@@ -41,14 +43,14 @@
 <link rel="icon" href="{{ asset('assets/v2/favicon-64.png') }}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/v2/app.css') }}?v=9">
 </head>
 <body data-page="app">
 <div class="shell">
   <aside class="sidebar" aria-label="Menu utama">
     <div class="side-top">
-      <a class="logo" href="{{ url('beranda') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="28" height="30">inChurch</a>
+      <a class="logo" href="{{ url('beranda') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="28" height="30">@include('v2._brand')</a>
       <nav class="nav">
         @foreach ($__nav as [$r, $l, $i])
           <a href="{{ url($r) }}" class="{{ request()->is($r) ? 'on' : '' }}" @if (request()->is($r)) aria-current="page" @endif>@include('v2._ic', ['icn' => $i, 'isz' => 19])<span>{{ $l }}</span></a>
@@ -61,13 +63,13 @@
     </div>
     <div class="me">
       @include('v2._foto', ['src' => $__foto, 'nama' => $__nama, 'ukuran' => 'sm'])
-      <div class="grow"><b>{{ $__nama }}</b><span>{{ $__u->username ?? '' }}</span></div>
+      <div class="grow"><b>{{ $__nama }}</b>@if ($__gereja !== '')<span style="display:block">{{ $__gereja }}</span>@endif<span>{{ $__u->username ?? '' }}</span></div>
       <form method="POST" action="{{ route('logout') }}">@csrf<button class="icon-btn" type="submit" aria-label="Keluar" title="Keluar">@include('v2._ic', ['icn' => 'logout', 'isz' => 18])</button></form>
     </div>
   </aside>
   <div class="main">
     <header class="topbar">
-      <a class="logo" href="{{ url('beranda') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="26" height="28">inChurch</a>
+      <a class="logo" href="{{ url('beranda') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="26" height="28">@include('v2._brand')</a>
       <div class="grow"></div>
       <a href="{{ url('profil') }}" aria-label="Profil saya" style="display:inline-flex;border-radius:50%">@include('v2._foto', ['src' => $__foto, 'nama' => $__nama])</a>
     </header>

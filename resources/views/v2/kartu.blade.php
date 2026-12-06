@@ -18,7 +18,7 @@
   <div class="narrow">
     <div class="idc" id="kartu">
       <div class="idc-top">
-        <span class="idc-brand"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="22" height="24">inChurch</span>
+        <span class="idc-brand"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="22" height="24">@include('v2._brand')</span>
         <span class="idc-tag">Kartu anggota</span>
       </div>
       <div class="idc-body">

@@ -15,7 +15,7 @@
 @if ($ringkas !== '')<meta name="description" content="{{ $ringkas }}"><meta property="og:description" content="{{ $ringkas }}">@endif
 @if ($adaIsi && !empty($d->picturelink))<meta property="og:image" content="{{ $d->picturelink }}">@endif
 <link rel="icon" href="{{ asset('assets/v2/favicon-64.png') }}" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/v2/app.css') }}?v=9">
 <style>
   body { background: var(--bg, #f5f7fa); }
@@ -29,7 +29,7 @@
 </head>
 <body>
 <header class="rt-top">
-  <a class="rt-logo" href="{{ url('login') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="26" height="28">inChurch</a>
+  <a class="rt-logo" href="{{ url('login') }}"><img src="{{ asset('assets/v2/logo-inch.png') }}" alt="" width="26" height="28">@include('v2._brand')</a>
   <a class="btn btn-secondary btn-sm" href="{{ url('login') }}">Masuk</a>
 </header>
 <main class="rt-main">

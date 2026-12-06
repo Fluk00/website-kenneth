@@ -15,6 +15,7 @@
 @section('content')
   <section class="greet">
     <div>
+      @if (trim((string) session('namechurch', '')) !== '')<p style="font-weight:600;margin-bottom:4px">{{ session('namechurch') }}</p>@endif
       <h1>{{ $salam }}{{ $namaDepan !== '' ? ', ' . $namaDepan : '' }}</h1>
       <p>{{ $tanggal }}</p>
     </div>
