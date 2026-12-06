@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontak — inChurch</title>
+<meta name="description" content="Hubungi tim inChurch untuk pertanyaan fitur, harga, atau pendaftaran.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#001f3d">
+<meta property="og:title" content="Kontak — inChurch">
+<meta property="og:description" content="Hubungi tim inChurch untuk pertanyaan fitur, harga, atau pendaftaran.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+</head>
+<body>
+<a class="sr-only" href="#main">Lewati ke konten</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Navigasi utama">
+    <a class="logo" href="index.html" aria-label="inChurch beranda"><img class="logo-img" src="assets/img/logo-inch.png" alt="" width="30" height="32"><span class="brand"><b>in</b>Church</span></a>
+    <div class="nav-links"><a href="index.html#fitur">Fitur</a><a href="index.html#harga">Harga</a><a href="index.html#cara-kerja">Cara Kerja</a><a href="index.html#faq">FAQ</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-secondary" href="https://integrated.church/develop/v7/integrated/login">Masuk</a>
+      <a class="btn btn-primary" href="daftar.html?paket=Plus">Bebas Pakai 60 Hari</a>
+      <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-panel"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="scrim" aria-hidden="true"></div>
+<div class="mobile-panel" id="mobile-panel">
+  <a class="item" href="index.html#fitur">Fitur</a><a class="item" href="index.html#harga">Harga</a><a class="item" href="index.html#cara-kerja">Cara Kerja</a><a class="item" href="index.html#faq">FAQ</a>
+  <div class="btns">
+    <a class="btn btn-primary btn-lg btn-block" href="daftar.html?paket=Plus">Bebas Pakai 60 Hari</a>
+    <a class="btn btn-secondary btn-lg btn-block" href="https://integrated.church/develop/v7/integrated/login">Masuk</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Kontak</span>
+    <h1>Hubungi tim <span class="brand"><b>in</b>Church</span></h1>
+    <p class="lead">Punya pertanyaan soal fitur, harga, atau pemindahan data jemaat? Kirim pesan dan kami akan membantu.</p>
+  </div>
+</section>
+<section style="padding-top:16px">
+  <div class="wrap contact-grid">
+    <div class="channels"><a class="channel" href="mailto:cc@integrated.church"><div class="icon-tile" style="margin:0"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><small>Email</small><b>cc@integrated.church</b></div></a></div>
+    <div class="panel" data-sent-wrap>
+      <form class="form" id="contact-form" novalidate>
+        <h2 style="font-size:24px">Kirim pesan</h2>
+        <div class="row-2">
+          <div class="field"><label for="c-nama">Nama lengkap</label><input class="control" id="c-nama" name="nama" autocomplete="name" placeholder="Nama Anda" data-rules="required"><p class="err">Nama wajib diisi.</p></div>
+          <div class="field"><label for="c-gereja">Nama gereja <span class="opt">(opsional)</span></label><input class="control" id="c-gereja" name="gereja" autocomplete="organization" placeholder="Nama gereja Anda"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="c-email">Email</label><input class="control" id="c-email" name="email" type="email" autocomplete="email" placeholder="nama@gereja.org" data-rules="required email"><p class="err">Masukkan email yang valid.</p></div>
+          <div class="field"><label for="c-wa">No. WhatsApp</label><input class="control" id="c-wa" name="wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xx xxxx xxxx" data-rules="required phone"><p class="err">Masukkan nomor WhatsApp yang valid.</p></div>
+        </div>
+        <div class="field"><label for="c-pesan">Pesan</label><textarea class="control" id="c-pesan" name="pesan" placeholder="Tulis pertanyaan atau kebutuhan gereja Anda…" data-rules="required min10"></textarea><p class="err">Tulis pesan minimal 10 karakter.</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-primary btn-lg" type="submit" name="via" value="email"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Kirim via Email</button>
+        </div>
+        <p class="small muted">Data Anda hanya dipakai untuk membalas pesan ini. Lihat <a class="link" href="privasi.html">Kebijakan Privasi</a>.</p>
+      </form>
+      <div class="success-box" role="status">
+        <div class="ok-ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h2 style="font-size:26px">Pesan siap dikirim</h2>
+        <p class="muted" style="margin:10px 0 20px">Aplikasi email Anda sudah terbuka dengan pesan terisi. Tekan <b>kirim</b> di sana agar pesan sampai ke tim <span class="brand"><b>in</b>Church</span>.</p>
+        <div style="display:grid;gap:10px">
+          <a class="btn btn-primary" id="sent-again" href="#">Buka email lagi</a>
+          <button class="btn btn-secondary" type="button" data-reset-form>Tulis pesan lain</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo-inch.png" alt="" width="30" height="32"><span class="brand"><b>in</b>Church</span></a>
+        <p>Smart Digital Platform Church Resource Planning</p>
+      </div>
+      <div class="footer-col"><h4>Produk</h4><a href="index.html#fitur">Fitur</a><a href="index.html#harga">Harga</a><a href="index.html#cara-kerja">Cara Kerja</a><a href="index.html#faq">FAQ</a></div>
+      <div class="footer-col"><h4>Perusahaan</h4><a href="tentang.html">Tentang Kami</a><a href="kontak.html">Kontak</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="privasi.html">Kebijakan Privasi</a><a href="syarat.html">Syarat Layanan</a></div>
+      <div class="footer-col"><h4>Akun</h4><a href="https://integrated.church/develop/v7/integrated/login">Masuk</a><a href="https://integrated.church/develop/v7/integrated/passwordforgot">Lupa kata sandi</a><a href="daftar.html?paket=Plus">Daftar bebas pakai</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> <span class="brand"><b>in</b>Church</span> &middot; Integrated Church</span>
+      <span><a href="mailto:cc@integrated.church">cc@integrated.church</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=9" defer></script>
+</body>
+</html>

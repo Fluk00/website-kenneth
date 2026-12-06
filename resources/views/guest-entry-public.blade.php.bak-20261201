@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="robots" content="noindex">
+    <title>Guest Entry - inChurch</title>
+    <link rel="icon" href="{{ url('assets/img/logo_inch.png') }}" sizes="32x32" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link href="{{ url('assets/css/style.css') }}" rel="stylesheet" id="style">
+</head>
+<body class="body-scroll d-flex flex-column h-100">
+<main class="h-100">
+    <header class="header position-fixed">
+        <div class="row">
+            <div class="col-auto"></div>
+            <div class="col align-self-center text-center">
+                <h5>Guest Entry</h5>
+            </div>
+            <div class="col-auto"></div>
+        </div>
+    </header>
+
+    <div class="main-container container pt-0">
+
+        @if (session('success'))
+        <div class="alert alert-success mb-3">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+        <div class="alert alert-danger mb-3">
+            @foreach ($errors->all() as $error)
+            <div>{{ $error }}</div>
+            @endforeach
+        </div>
+        @endif
+
+        <form method="POST" action="{{ $formAction }}" enctype="multipart/form-data">
+            @csrf
+            <input type="hidden" name="ts" value="{{ $ts }}">
+            <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <h6>Welcome! Please fill in your data</h6>
+                </div>
+            </div>
+
+            <div class="form-group form-floating mb-3">
+                <select class="form-control" name="id_organization" id="id_organization">
+                    <option value="1">UNDEFINED</option>
+                    @foreach ($organizations as $org)
+                    @php
+                        $oid = $org->id_church ?? ($org->id_organization ?? ($org->id ?? ''));
+                        $onm = $org->namechurch ?? ($org->name ?? ($org->organization ?? $oid));
+                    @endphp
+                    @if ($oid !== '' && $oid != 1)
+                    <option value="{{ $oid }}" {{ old('id_organization') == $oid ? 'selected' : '' }}>{{ $onm }}</option>
+                    @endif
+                    @endforeach
+                </select>
+                <label for="id_organization">Organization</label>
+            </div>
+
+            <div class="form-group form-floating mb-3">
+                <input required type="text" class="form-control" name="guestname" id="guestname" placeholder="Name" value="{{ old('guestname') }}">
+                <label for="guestname">Guest Name</label>
+            </div>
+
+            <div class="form-group form-floating mb-3">
+                <input required type="text" class="form-control" name="mobile" id="mobile" placeholder="Mobile phone" value="{{ old('mobile') }}">
+                <label for="mobile">Mobile Phone</label>
+            </div>
+
+            <div class="form-group form-floating mb-3">
+                <input type="text" class="form-control" name="address" id="address" placeholder="Address" value="{{ old('address') }}">
+                <label for="address">Address</label>
+            </div>
+
+            <div class="form-group form-floating mb-3">
+                <input type="text" class="form-control" name="remark" id="remark" placeholder="Remark" value="{{ old('remark') }}">
+                <label for="remark">Remark</label>
+            </div>
+
+            <div class="mb-3">
+                <label for="photo" class="form-label">Picture (optional)</label>
+                <input class="form-control" type="file" name="photo" id="photo" accept="image/*" capture="user">
+            </div>
+
+            <div class="row mb-4">
+                <div class="col d-grid">
+                    <button type="submit" class="btn btn-default btn-lg shadow-sm">SAVE</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</main>
+</body>
+</html>

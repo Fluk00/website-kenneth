@@ -1,0 +1,512 @@
+<?php
+
+namespace App\Http\Controllers\Schedules\Visit;
+
+use App\Http\Controllers\Controller;
+// use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+use DataTables;
+use Validator;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Session;
+// use Illuminate\Support\Facades\Cache;
+
+class RequestController extends Controller
+{
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    // public function __construct()
+    // {
+    //     $this->middleware('auth');
+    // }
+
+    public function __construct()
+    {
+        $this->middleware('auth:admin');
+        if (!Auth::guard('admin')->check() || !Session::get('temph1')) {
+    		return redirect('/login');
+    	}
+
+
+    }
+
+    /**
+     * Show the application dashboard.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+
+    public function getData(Request $request)
+    {
+        if($request->ajax())
+        {
+            $data = DB::select("CALL sp_vis_request ('sel','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','')");
+            // dd($data);
+            return DataTables::of($data)
+                    ->addColumn('action', function($data){
+                        $button = '<button type="button" name="edit" id="'.$data->id_request.'" class="edit btn btn-primary btn-sm">Edit</button>';
+                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="edit" id="'.$data->id_request.'" class="delete btn btn-danger btn-sm">Delete</button>';
+                        return $button;
+                    })
+                    ->rawColumns(['action'])
+                    ->make(true);
+        }
+        return view('schedules.visit.request.index');
+    }
+
+    public function filter(Request $request){
+        // dd("ok");
+        if($request->ajax()){
+            $temph1 = Session::get('temph1');
+            $temph2 = Session::get('temph2');
+            $temph3 = Session::get('temph3'); 
+            $temph4 = Session::get('temph4'); 
+            $browser = Session::get('browser');
+            $ip = Session::get('ip');
+
+
+            $sp = "sp_mst_".$request->filter;
+            $sel = "sel_statistic_".$request->data;
+
+            if ($request->data == "inactived") {
+                $sel = "sel_statistic_".substr($request->data,0, -1);
+            }
+            
+
+
+            $name = "name".$request->filter;
+            $id = "id_".$request->filter;
+            $note = "note".$request->filter;
+            // $name = "name".$request->filter;
+
+            if($request->filter == 'verse'){
+                $sp = "sp_chc_".$request->filter;  
+                $name = $request->filter;
+                $id = "id_".$request->filter;
+                $note = $request->filter."content";              
+            }
+
+            if($request->filter == 'marriage'){
+                $sp = "sp_mst_status".$request->filter;  
+                $name = "namestatus".$request->filter;
+                $id = "id_status".$request->filter;
+                $note = "notestatus".$request->filter;             
+            }
+
+            if($request->filter == 'family'){
+                $sp = "sp_mst_status".$request->filter;  
+                $name = "namestatus".$request->filter;
+                $id = "id_status".$request->filter;
+                $note = "notestatus".$request->filter;             
+            }
+            $output="";
+            // echo($sp);
+            $id_user = Auth::guard('admin')->user()->id_member;
+            $filter = DB::select("CALL ".$sp." ('$sel','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+            if (isset($filter[0]->message)) {
+                return redirect('/logout_error');
+            }
+
+            //     echo $sel;
+            // echo $sp;
+            if($filter){
+                foreach ($filter as $key => $item) {
+                    $thumbnail = "";
+                    $thumb="";
+                    $teks = $item->$name;
+
+                    if ($item->thumbnail == "") {
+                        $teks = explode(",", $teks);
+
+                        foreach($teks as $t){
+                            $kata = substr($t,0,1);
+                            $thumbnail .= $kata." ";
+                        }
+                        if (isset($teks[0])) {
+                            $thumb= substr($thumbnail,0,1);
+                        }
+                        if (isset($teks[1])) {
+                            $thumb= substr($thumbnail,0,1);
+                        }
+
+                        $stat =  '';
+
+                        if($item->isactivated == 1) { 
+                            $stat = 'Active'; 
+                        }
+
+                    }else{
+                        $thumb= '<img src="'.url($item->thumbnail).'" alt="">';
+                    }
+
+                    
+                    $output.='<li class="list-group-item">'.
+                                '<a href="'. url($request->filter."/detail/".$item->$id).'">'.
+                                    '<div class="row">'.
+                                        '<div class="col-auto">'.
+                                            '<div class="avatar avatar-50 shadow rounded-10 text-white" style="background-color: #E73712;">'.
+                                                  $thumb.                            
+                                            '</div>'.
+                                        '</div>'.
+                                        '<div class="col align-self-center ps-0">'.
+                                            '<p class="text-color-theme mb-0">'.$item->$name.'</p>'.
+                                            '<p class="text-muted size-12">'.$item->$note.' </p>'.
+                                        '</div>'.
+                                        '<div class="col align-self-top text-end">'.
+                                            '<p class="mb-0 size-12">'.$item->createddate .'</p>'.
+                                            '<p class="size-12">';
+                                            $output.=' Used '; 
+                                            if($item->isused == 1) { 
+                                                $output.=' <span class="avatar avatar-6 rounded-circle bg-success d-inline-block"></span> ';
+                                            }else{
+                                                $output.= ' <span class="avatar avatar-6 rounded-circle bg-danger d-inline-block"></span> ';
+                                            }
+                                            $output.=' Active ';
+                                            if($item->isactivated == 1) { 
+                                                $output.= ' <span class="avatar avatar-6 rounded-circle bg-success d-inline-block"></span> ';
+                                            }else{
+                                                $output.= ' <span class="avatar avatar-6 rounded-circle bg-danger d-inline-block"></span> ';
+                                            }
+                                        $output.='</p></div>'.
+                                    '</div>'.
+                                '</a>'.
+                            '</li>';
+                }
+
+                // response()->json(['result' => $output, 'filter' => $request->filter]);
+                return Response($output);
+
+           }
+        }
+
+    }
+
+    public function search(Request $request){
+
+        if($request->ajax()){
+            $temph1 = Session::get('temph1');
+            $temph2 = Session::get('temph2');
+            $temph3 = Session::get('temph3'); 
+            $temph4 = Session::get('temph4'); 
+            $browser = Session::get('browser');
+            $ip = Session::get('ip');
+
+            $output="";
+            $id_user = Auth::guard('admin')->user()->id_member;
+            $serach_request = DB::select("CALL sp_vis_request ('search','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','$request->search','','','','','','','','','','','','','','','','','','')");
+            if (isset($serach_request[0]->message)) {
+                return redirect('/logout_error');
+            }
+
+            if($serach_request){
+
+                foreach ($serach_request as $key => $item) {
+                    $thumbnail = "";
+                    $thumb="";
+                    $teks = $item->namerequest;
+
+                    if ($item->thumbnail == "") {
+                        $teks = explode(",", $teks);
+
+                        foreach($teks as $t){
+                            $kata = substr($t,0,1);
+                            $thumbnail .= $kata." ";
+                        }
+                        if (isset($teks[0])) {
+                            $thumb= substr($thumbnail,0,1);
+                        }
+                        if (isset($teks[1])) {
+                            $thumb= substr($thumbnail,0,1);
+                        }
+
+                        $stat =  '';
+
+                        if($item->isactivated == 1) { 
+                            $stat = 'Active'; 
+                        }
+
+                    }else{
+                        $thumb= '<img src="'.url($item->thumbnail).'" alt="">';
+                    }
+
+                    
+                    $output.='<li class="list-group-item">'.
+                                '<a href="'. url("request/detail/".$item->id_request).'">'.
+                                    '<div class="row">'.
+                                        '<div class="col-auto">'.
+                                            '<div class="avatar avatar-50 shadow rounded-10 text-white" style="background-color: #E73712;">'.
+                                                  $thumb.                            
+                                            '</div>'.
+                                        '</div>'.
+                                        '<div class="col align-self-center ps-0">'.
+                                            '<p class="text-color-theme mb-0">'.$item->namerequest.'</p>'.
+                                            '<p class="text-muted size-12">'.$item->noterequest.' </p>'.
+                                        '</div>'.
+                                        '<div class="col align-self-top text-end">'.
+                                            '<p class="mb-0">'.$item->createddate .'</p>'.
+                                            '<p class="size-12">';
+                                            $output.=' Used '; 
+                                            if($item->isused == 1) { 
+                                                $output.=' <span class="avatar avatar-6 rounded-circle bg-success d-inline-block"></span> ';
+                                            }else{
+                                                $output.= ' <span class="avatar avatar-6 rounded-circle bg-danger d-inline-block"></span> ';
+                                            }
+                                            $output.=' Active ';
+                                            if($item->isactivated == 1) { 
+                                                $output.= ' <span class="avatar avatar-6 rounded-circle bg-success d-inline-block"></span> ';
+                                            }else{
+                                                $output.= ' <span class="avatar avatar-6 rounded-circle bg-danger d-inline-block"></span> ';
+                                            }
+                                        $output.='</p></div>'.
+                                    '</div>'.
+                                '</a>'.
+                            '</li>';
+                }
+
+
+                return Response($output);
+
+           }
+        }
+
+    }
+
+    public function index()
+    {
+        // dd(Auth::guard('admin')->user()->id_member);
+        $id_user = Auth::guard('admin')->user()->id_member;
+        $data = [
+            'judul' => "Master request",
+        ];
+
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $browser = Session::get('browser');
+        $ip = Session::get('ip');
+        // dd($ip); 
+        // dd($filter = DB::select("CALL sp_mst_sector ('sel_statistic_active','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')"));
+
+        // dd($temph1,$temph2,$temph3,$temph4,$id_user);
+        // $temph1v = "$2y$10$HTO3UhnnbaFzpLDbb8PjMuZcP/UZ8vJqm5FeA9qH3McaaSWhy/Lzq";
+        // $temph2v = "$2y$10$6y9bfwVowGN7fpc.ZXL1/.Xq/3nAuok0bVLyToI6jSu0g672whhOC";
+        // $temph3v = "$2y$10$i.OfoVO0N3t.WJsAFvjn6uVOjmZ3DPfN00ZcJlBxKca.1POvH2hxe"; 
+        // $temph1v = "$2y$10$Pi0M4LaN81Wzi1FS2/Nzv.SxcwJAH1JX7kaZhaafuJDIvgsZB60FC";
+        // $temph4v = "$2y$10$Pi0M4LaN81Wzi1FS2/Nzv.SxcwJAH1JX7kaZhaafuJDIvgsZB60FC";
+
+
+        // if ($temph1 == $temph1v) {
+        //     # code...
+        // }
+
+        // $request = DB::select("CALL sp_vis_request ('sel','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','')");
+        $request = DB::select("CALL sp_vis_request ('sel_all_request','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $schedule = DB::select("CALL sp_vis_request ('sel_all_schedule','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $summary = DB::select("CALL sp_vis_request ('sel_all_summary','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $report = DB::select("CALL sp_vis_request ('sel_all_report','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $statistic_request = DB::select("CALL sp_mst_sector ('sel_statistic','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $statistic_schedule = DB::select("CALL sp_vis_request ('sel_statistic','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $statistic_summary = DB::select("CALL sp_mst_pooling ('sel_statistic','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $statistic_report = DB::select("CALL sp_mst_wind ('sel_statistic','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+
+        if (isset($request[0]->message) && isset($schedule[0]->message) && isset($summary[0]->message) && isset($report[0]->message) && isset($statistic_sector[0]->message) && isset($statistic_request[0]->message) && isset($statistic_pooling[0]->message) && isset($statistic_compass[0]->message)) {
+            return redirect('/logout_error');
+        }
+        // dd($request);
+        return view('schedules.visit.request.index', compact('data','request','schedule','summary','report','statistic_request','statistic_schedule','statistic_summary','statistic_report'));
+    }
+
+    public function add()
+    {
+        $data = [
+            'judul' => "Master devotional",
+        ];
+        // dd(Auth::guard('admin')->user());
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $browser = Session::get('browser');
+        $ip = Session::get('ip'); 
+        $id_user = Auth::guard('admin')->user()->id_member;
+        $visprivacy = DB::select("CALL sp_mst_visprivacy ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $visreason = DB::select("CALL sp_mst_visreason ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $vispriority = DB::select("CALL sp_mst_vispriority ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $city = DB::select("CALL sp_mst_city ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $gender = DB::select("CALL sp_mst_gender ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        // dd($visprivacy);
+        return view('schedules.visit.request.add', compact('data','visprivacy','visreason','city','gender','vispriority'));
+    }
+
+    public function store(Request $request)
+    {
+        // $this->validate($request, [
+        //     'namerequest'   => 'required',
+        //     'noterequest' => 'required',
+        //     'prefixrequest' => 'required',
+        // ]);
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $id_user = Auth::guard('admin')->user()->id_member;
+        $browser = Session::get('browser');
+        $ip = Session::get('ip'); 
+
+        // dd($request);
+        // dd($temph1,$temph2,$temph3,$temph4,$id_user,$browser,$ip);
+        $date = date('Ymd')."_";
+        $second = date('his');
+        $picturelink = "";
+
+        if ($request->file("file") != null) 
+        {
+            $file = $request->file("file");
+            $imageName = $date.$second.$file->getClientOriginalName(); 
+            $tgl = date("Y-m-d");
+            $file_ext = $file->getClientOriginalExtension();
+            $file_size = $file->getSize();
+            $status = "berhasil";
+            $pesan = "Data berhasil di simpan";
+
+            
+            if ($file->move('assets/img/request/',$imageName)) {
+                $lokasi = "assets/img/request/";
+                $picturelink = $lokasi.$imageName;
+            }else {
+                $status = "error";
+                $pesan = "Data gagal di simpan";
+            }
+            // dd($imageName);
+
+        // return redirect()->intended('pengajuan/edit/'.$request->regid)->with('success', 'Data Berhasil dihapus');
+        // dd(DB::select("SELECT * FROM tr_document WHERE regid='$regid'")); 
+        }
+
+        DB::select("CALL sp_vis_request ('ins_request','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','999','$request->id_visreason','2','$request->id_visreason','$request->id_city','HC','HC','$request->actualaddress','$request->latitude','$request->longitude','$request->waktukunjungan','$request->actualremarktoreachlocation','','','','','','')");
+        // DB::select("CALL sp_vis_request ('ins_request','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','999','$request->id_visreason','2','$request->id_visreason','$request->id_city','HC','HC','$request->actualaddress','$request->latitude','$request->longitude','$request->waktukunjungan','$request->actualremarktoreachlocation','','','','','','')");
+
+        if (isset($request[0]->message)) {
+            return redirect('/logout_error');
+        }
+
+        // return response()->json(['success' => 'Data Added successfully.']);
+        return redirect('/visit/request')->with(['success' => 'Data berhasil disimpan!']);
+    }
+
+    public function detail($id)
+    {
+        $data = [
+            'judul' => "Detail Request",
+        ];
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $browser = Session::get('browser');
+        $ip = Session::get('ip'); 
+        $id_user = Auth::guard('admin')->user()->id_member;
+        // $request = DB::select("CALL sp_vis_request ('sel','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','')");
+        $request = DB::select("CALL sp_vis_request ('sel_one_request','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','$id','','','','','','','','','','','','','','','','','','','')");
+        // dd($request);
+        $city = DB::select("CALL sp_mst_city ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        $gender = DB::select("CALL sp_mst_gender ('sel_all_dropdown','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        if (isset($request[0]->message)) {
+            return redirect('/logout_error');
+        }
+        return view('schedules.visit.request.detail', compact('data','request','city','gender'));
+    }
+
+    public function edit($id)
+    {
+        $data = [
+            'judul' => "Master request",
+        ];
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $browser = Session::get('browser');
+        $ip = Session::get('ip'); 
+        $id_user = Auth::guard('admin')->user()->id_member;
+        // $request = DB::select("CALL sp_vis_request ('sel','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','')");
+        $request = DB::select("CALL sp_vis_request ('sel_one_request','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','$id','','','','','','','','','','','','','','','','','','','')");
+        $selrequest = DB::select("CALL sp_vis_request ('sel','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','','','','','','','','','','','','','','','','','','','','')");
+        // dd($request);
+
+        if (isset($request[0]->message) && isset($selrequest[0]->message)) {
+            return redirect('/logout_error');
+        }
+        return view('schedules.visit.request.edit', compact('data','request','selrequest'));
+        // if(request()->ajax())
+        // {
+        // 	$id_user = Auth::guard('admin')->user()->id_member;
+        //     // $data = DB::select("SELECT * FROM request WHERE id_request=".$id);
+        //     $data = DB::select("CALL sp_vis_request ('det','$id_user','$ip','$browser','','','','','','','','$id','','','','','','','','','','','','','','','','','','','')");
+        //     return response()->json(['result' => $data]);
+        // }
+    }
+
+    public function update(Request $request)
+    {
+
+        $this->validate($request, [
+            'namerequest'   => 'required',
+            'noterequest' => 'required',
+            'prefixrequest' => 'required',
+        ]);
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $browser = Session::get('browser');
+        $ip = Session::get('ip'); 
+        $id_user = Auth::guard('admin')->user()->id_member;
+        // dd($request->isactivated);
+        $status = "";
+        if($request->isactivated == "on"){
+            $status = 1;
+        }else{
+            $status = 0;
+        }
+        // DB::select("UPDATE request SET namerequest='$request->namerequest',noterequest='$request->noterequest' WHERE id_request='$request->id'");
+        $request = DB::select("CALL sp_vis_request ('upd','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','$request->id','$request->id_request', '$request->namerequest',' $request->noterequest','$request->prefixrequest','','','','','','','','','','','','','','','$status')");
+
+        if (isset($request[0]->message)) {
+            return redirect('/logout_error');
+        }
+        return redirect('/request')->with(['success' => 'Data berhasil diubah!']);
+
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Sample_data  $sample_data
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        // DB::select("DELETE FROM request WHERE id_request='$id'");
+        $temph1 = Session::get('temph1');
+        $temph2 = Session::get('temph2');
+        $temph3 = Session::get('temph3'); 
+        $temph4 = Session::get('temph4');
+        $browser = Session::get('browser');
+        $ip = Session::get('ip'); 
+        $id_user = Auth::guard('admin')->user()->id_member;
+        $request = DB::select("CALL sp_vis_request ('del','$temph1','$temph2','$temph3','$temph4','$id_user','$ip','$browser','','','','$id','','','','','','','','','','','','','','','','','','','')");
+        
+        if (isset($request[0]->message)) {
+            return redirect('/logout_error');
+        }
+        return redirect('/request')->with(['success' => 'Data berhasil dihapus!']);
+    }
+}

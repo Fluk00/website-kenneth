@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Alur Langganan — inChurch</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#001f3d">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--navy:#001f3d;--navy8:#0b345c;--navy7:#14629b;--n50:#eef4fa;--line:#e2e8f0;--ink:#1b1c1c;--soft:#5b6573;--muted:#94a3b8;
+--green:#15803d;--g50:#ecfdf3;--red:#b42318;--r50:#fef2f2;--amber:#b45309;--a50:#fff7e6}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;color:var(--navy);margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit}a{color:var(--navy7)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;max-width:1180px;margin:0 auto;padding:28px 20px 40px;align-items:start}
+.top{max-width:1180px;margin:0 auto;padding:20px 20px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{width:34px;border-radius:8px}.top b{font-family:Manrope,Inter,sans-serif;font-size:20px;color:var(--navy)}
+.top .tag{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12.5px;color:var(--soft)}
+.top .back{margin-left:auto;font-size:14px;text-decoration:none;font-weight:600}
+/* phone */
+.phone{width:400px;max-width:100%;margin:0 auto;background:#fff;border-radius:34px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,31,61,.35),0 0 0 1px var(--line)}
+.screen{border-radius:26px;overflow:hidden;background:#f4f7fb;height:760px;display:flex;flex-direction:column;position:relative}
+.bar{display:flex;justify-content:space-between;padding:10px 20px 0;font-size:12.5px;font-weight:600;color:#fff}
+.hd{background:linear-gradient(135deg,var(--navy),var(--navy7));color:#fff;padding:0 0 18px}
+.hd .row{display:flex;align-items:center;gap:12px;padding:14px 18px 0}
+.hd .ic{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);border:0;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.hd small{display:block;color:#cfe0f1;font-size:12px}.hd h2{color:#fff;font-size:20px}
+.body{flex:1;overflow:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15.5px;margin-bottom:6px}
+.muted{color:var(--soft)}.small{font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:10px;padding:13px 16px;font-weight:600;cursor:pointer;font-size:15px;background:var(--navy8);color:#fff;text-decoration:none}
+.btn:hover{background:var(--navy)}.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.sec:hover{background:var(--n50)}
+.btn.sm{width:auto;padding:9px 14px;font-size:13.5px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.p-trial{background:#e0ecf8;color:var(--navy7)}.p-active{background:var(--g50);color:var(--green)}.p-invoiced{background:var(--a50);color:var(--amber)}.p-blocked{background:var(--r50);color:var(--red)}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}.row2 span:first-child{color:var(--soft)}.row2 b{color:var(--navy)}
+.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:9px}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:600;color:var(--navy)}
+.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+.field input:focus,.field select:focus{outline:2px solid #bcd6ee;border-color:var(--navy7)}
+.err{color:var(--red);font-size:12px;display:none}.field.bad .err{display:block}.field.bad input{border-color:var(--red)}
+.alert{border-radius:12px;padding:12px 14px;font-size:13.5px}.a-red{background:var(--r50);color:var(--red);border:1px solid #fecaca}
+.a-blue{background:var(--n50);color:var(--navy8)}.a-green{background:var(--g50);color:var(--green)}.a-amber{background:var(--a50);color:var(--amber)}
+.plans{display:grid;gap:12px}.plan{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.plan.rec{border:2px solid var(--navy7)}
+.plan .price{font-family:Manrope,Inter,sans-serif;font-size:24px;font-weight:800;color:var(--navy)}
+.radio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.radio label{border:1px solid var(--line);border-radius:10px;padding:9px;text-align:center;cursor:pointer;font-size:13px;background:#fff}
+.radio input{display:none}.radio input:checked+label{border:2px solid var(--navy7);background:var(--n50);font-weight:600}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600;color:var(--navy);cursor:pointer;text-align:left}
+.mi small{display:block;font-weight:400;color:var(--soft);font-size:12px}.mi.lock{opacity:.5;cursor:not-allowed}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:20px;color:var(--navy)}
+.methods{display:grid;gap:8px}.methods label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;background:#fff}
+.methods input:checked+span{font-weight:600;color:var(--navy)}
+.center{text-align:center}.spin{width:44px;height:44px;border-radius:50%;border:4px solid #dbe7f3;border-top-color:var(--navy7);margin:4px auto 10px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ok{width:56px;height:56px;border-radius:50%;background:var(--g50);color:var(--green);display:grid;place-items:center;font-size:28px;font-weight:700;margin:0 auto 8px}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--navy);color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+/* panel */
+.panel{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+.panel .card h3{display:flex;justify-content:space-between;align-items:center}
+.today{font-family:Manrope,Inter,sans-serif;font-size:22px;font-weight:800;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inbox{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.mail{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;background:#fff}.mail b{color:var(--navy)}.mail small{color:var(--muted);float:right}
+.mail.new{border-color:var(--navy7);background:var(--n50)}
+.steps{margin:0;padding-left:18px;font-size:13px;color:var(--soft)}.steps li{margin:3px 0}.steps li.done{color:var(--green)}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.kv span{color:var(--soft)}.kv b{color:var(--navy)}
+#jumpbox .btn{flex-direction:column;gap:2px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.panel{position:static}.phone{width:100%;max-width:420px}.screen{height:720px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="../assets/img/logo-inch.png" alt=""><b>inChurch</b>
+  <span class="tag">Demo alur langganan &middot; data contoh, tidak tersimpan di server</span>
+  <a class="back" href="../index.html">&larr; Kembali ke website</a>
+</div>
+<div class="layout">
+  <div><div class="phone"><div class="screen" id="screen"></div></div></div>
+  <aside class="panel">
+    <div class="card">
+      <h3>Panel demo <button class="btn sec sm" id="reset">Ulang demo</button></h3>
+      <p class="small muted" style="margin:0 0 8px">Majukan tanggal untuk melihat proses otomatis harian: pengingat trial, invoice terbit, dan blok akun.</p>
+      <div class="small muted">Tanggal hari ini (simulasi)</div>
+      <div class="today" id="today"></div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn sec sm" data-adv="1">+1 hari</button>
+        <button class="btn sec sm" data-adv="7">+7 hari</button>
+        <button class="btn sec sm" data-adv="30">+30 hari</button>
+        <button class="btn sec sm" id="jump">Lompat ke…</button>
+      </div>
+      <div id="jumpbox" style="display:none;margin-top:8px" class="grid2"></div>
+      <div class="field" style="margin-top:12px">
+        <label for="mem">Jumlah jemaat aktif</label>
+        <input id="mem" type="number" min="0" step="10">
+        <span class="small muted">Coba naikkan melewati kuota paket untuk melihat biaya kelebihan.</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Status langganan</h3>
+      <div id="stat"></div>
+    </div>
+    <div class="card">
+      <h3>Langkah demo</h3>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="card">
+      <h3>Email ke gereja <span class="pill p-trial" id="mailcount">0</span></h3>
+      <div class="inbox" id="inbox"><p class="small muted" style="margin:0">Belum ada email.</p></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+var PLANS={basic:{name:'Basic',price:99000,quota:200,over:300},plus:{name:'Plus',price:199000,quota:500,over:250},pro:{name:'Pro',price:399000,quota:Infinity,over:200}};
+var TRIAL=60, REM=[30,10,2], START=new Date(2026,11,1);
+var KEY='inchurch-demo-v1', S;
+
+function fresh(){return {today:START.getTime(),screen:'landing',acct:null,session:false,sub:null,invoices:[],inbox:[],members:420,seenMail:0,payInv:null,method:'qris'};}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.today)return s;}catch(e){}return fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+S=load();
+
+// ---------- util tanggal & format
+function D(t){return new Date(t);}
+function addDays(t,n){var d=D(t);d.setDate(d.getDate()+n);return d.getTime();}
+function addMonth(t){var d=D(t),day=d.getDate();var n=new Date(d.getFullYear(),d.getMonth()+1,1);var last=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();n.setDate(Math.min(day,last));return n.getTime();}
+var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function fd(t){var d=D(t);return d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear();}
+function rp(n){return 'Rp'+Math.round(n).toLocaleString('id-ID');}
+function days(a,b){return Math.round((b-a)/864e5);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+// ---------- logika billing (sama dengan kode Laravel & simulasi)
+function mail(subject,body){S.inbox.unshift({t:S.today,subject:subject,body:body});}
+function qtxt(p,cap){var t=isFinite(p.quota)?'sampai '+p.quota.toLocaleString('id-ID')+' jemaat aktif':'tak terbatas jemaat aktif';return cap?t.charAt(0).toUpperCase()+t.slice(1):t;}
+function estimate(){var p=PLANS[S.sub.plan];var extra=Math.max(0,S.members-p.quota);return {base:p.price,over:extra*p.over,extra:extra,total:p.price+extra*p.over};}
+function openInv(){for(var i=0;i<S.invoices.length;i++)if(S.invoices[i].status==='unpaid')return S.invoices[i];return null;}
+function startTrial(plan){S.sub={status:'trial',plan:plan,trialEnd:addDays(S.today,TRIAL),periodNo:0,periodStart:null,periodEnd:null,rem:0};
+  mail('Selamat datang di inChurch','Trial '+TRIAL+' hari dimulai, sampai '+fd(S.sub.trialEnd)+'. Semua fitur terbuka tanpa biaya.');}
+function issueInvoice(){var e=estimate();var no='INV-'+D(S.today).getFullYear()+'-'+String(S.invoices.length+1).padStart(4,'0');
+  S.invoices.unshift({no:no,period:S.sub.periodNo,base:e.base,over:e.over,extra:e.extra,total:e.total,status:'unpaid',issued:S.today,due:S.sub.periodEnd,paid:null,method:null});
+  S.sub.status='invoiced';mail('Invoice '+no+' terbit','Total '+rp(e.total)+' untuk periode '+S.sub.periodNo+'. Mohon dibayar hari ini. Jika lewat 1 hari, akses akun diblok.');}
+function dailyRun(){var s=S.sub;if(!s)return;
+  if(s.status==='trial'){var left=days(S.today,s.trialEnd);
+    if(s.rem<REM.length&&left<=REM[s.rem]&&left>0){mail('Trial berakhir '+left+' hari lagi','Pilih paket Anda. Tidak ada biaya sebelum trial selesai ('+fd(s.trialEnd)+').');s.rem++;}
+    if(S.today>=s.trialEnd){s.status='active';s.periodNo=1;s.periodStart=s.trialEnd;s.periodEnd=addMonth(s.trialEnd);
+      mail('Trial selesai','Periode berbayar pertama: '+fd(s.periodStart)+' – '+fd(s.periodEnd)+'. Tagihan terbit di tanggal jatuh tempo '+fd(s.periodEnd)+'.');}}
+  if(s.status==='active'&&S.today>=s.periodEnd){issueInvoice();}
+  var inv=openInv();
+  if(s.status==='invoiced'&&inv&&S.today>=addDays(inv.issued,1)){s.status='blocked';
+    mail('Akses akun diblok','Tagihan '+inv.no+' belum dibayar. Akses diblok sampai pembayaran diterima. Data Anda tetap aman.');
+    if(S.session&&['tagihan','bayar','proses','status','paket'].indexOf(S.screen)<0)S.screen='tagihan';}
+}
+function advance(n){for(var i=0;i<n;i++){S.today=addDays(S.today,1);dailyRun();}save();render();}
+function pay(inv,method){inv.status='paid';inv.paid=S.today;inv.method=method;var s=S.sub;
+  var start=s.periodEnd||S.today;s.status='active';s.periodNo+=1;s.periodStart=start;s.periodEnd=addMonth(start);
+  mail('Pembayaran diterima',inv.no+' lunas lewat '+methodName(method)+'. Akses aktif sampai '+fd(s.periodEnd)+' (dihitung dari jatuh tempo, bukan tanggal bayar).');}
+function methodName(m){return {qris:'QRIS',va:'Virtual Account',ewallet:'e-wallet',card:'kartu kredit/debit'}[m]||m;}
+
+// ---------- tampilan
+var $s=document.getElementById('screen');
+function head(title,sub,back){return '<div class="hd"><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="row">'+
+  (back?'<button class="ic" data-go="'+back+'" aria-label="Kembali">&larr;</button>':'<img src="../assets/img/logo-inch.png" alt="" style="width:36px;border-radius:9px">')+
+  '<div><small>'+esc(sub)+'</small><h2>'+esc(title)+'</h2></div></div></div>';}
+function badge(st){return '<span class="pill p-'+st+'">'+({trial:'Masa percobaan',active:'Aktif',invoiced:'Menunggu pembayaran',blocked:'Diblok'}[st])+'</span>';}
+function churchName(){return S.acct?S.acct.church:'inChurch';}
+
+var V={
+landing:function(){return head('inChurch','Integrated Church Resource Planning')+'<div class="body">'+
+  '<div class="card"><h3>Kelola jemaat dan pelayanan dalam satu platform.</h3><p class="muted small" style="margin:6px 0 12px">Bebas pakai 60 hari, semua fitur, tanpa kartu kredit.</p>'+
+  '<button class="btn" data-go="daftar">Bebas Pakai 60 Hari</button><div style="height:8px"></div><button class="btn sec" data-go="login">Masuk</button></div>'+
+  '<div class="card"><h3>Paket sesuai jumlah jemaat</h3>'+['basic','plus','pro'].map(function(k){var p=PLANS[k];return '<div class="row2"><span>'+p.name+' &middot; '+qtxt(p)+'</span><b>'+rp(p.price)+'/bln</b></div>';}).join('')+
+  '<p class="small muted" style="margin:6px 0 0">Semua fitur ada di setiap paket.</p></div></div>';},
+daftar:function(){var a=S.acct||{};return head('Daftar Trial','Bebas pakai 60 hari','landing')+'<div class="body"><form class="card" id="f-daftar" novalidate style="display:flex;flex-direction:column;gap:12px">'+
+  fld('nama','Nama lengkap','text','Nama Anda','Nama wajib diisi.')+fld('gereja','Nama gereja','text','Contoh: Gereja Samosir','Nama gereja wajib diisi.')+
+  fld('email','Email','email','nama@gereja.org','Masukkan email yang valid.')+fld('pw','Buat kata sandi (khusus demo)','password','Minimal 6 karakter','Minimal 6 karakter.')+
+  '<div class="field"><label>Paket setelah trial</label><div class="radio">'+['basic','plus','pro'].map(function(k){return '<div><input type="radio" name="paket" id="r-'+k+'" value="'+k+'"'+(k==='plus'?' checked':'')+'><label for="r-'+k+'"><b>'+PLANS[k].name+'</b><br><span class="small muted">'+rp(PLANS[k].price)+'</span></label></div>';}).join('')+'</div></div>'+
+  '<button class="btn" type="submit">Mulai Trial 60 Hari</button><p class="small muted" style="margin:0">Di website asli, data dikirim lewat WhatsApp lalu tim inChurch mengaktifkan akun. Di demo ini akun langsung dibuat.</p></form></div>';},
+login:function(){return head('Masuk','inChurch','landing')+'<div class="body"><div id="login-msg"></div><form class="card" id="f-login" novalidate style="display:flex;flex-direction:column;gap:12px">'+
+  fld('email','Email','email','nama@gereja.org','Email atau kata sandi salah.',S.acct?S.acct.email:'')+fld('pw','Kata sandi','password','Kata sandi','')+
+  '<button class="btn" type="submit">Masuk</button>'+(S.acct?'':'<p class="small muted" style="margin:0">Belum punya akun? <a href="#" data-go="daftar">Daftar trial</a></p>')+'</form></div>';},
+dash:function(){var s=S.sub,blocked=s.status==='blocked';var left=s.status==='trial'?days(S.today,s.trialEnd):null;
+  return head(churchName(),'Dashboard')+'<div class="body">'+
+  (s.status==='trial'?'<div class="alert a-blue">Masa percobaan: sisa <b>'+left+' hari</b> (sampai '+fd(s.trialEnd)+'). Semua fitur terbuka.</div>':'')+
+  (s.status==='invoiced'?'<div class="alert a-amber">Invoice '+openInv().no+' ('+rp(openInv().total)+') sudah terbit. Bayar hari ini supaya akses tidak diblok. <a href="#" data-go="tagihan">Bayar</a></div>':'')+
+  '<div class="stat"><div><span class="small muted">Jemaat</span><b>'+S.members.toLocaleString('id-ID')+'</b></div><div><span class="small muted">Tamu baru</span><b>23</b></div><div><span class="small muted">Kehadiran</span><b>86%</b></div></div>'+
+  '<div class="menu">'+[['Jemaat & Tamu','Data member & guest'],['Kelompok Sel','Anggota & jadwal'],['Komunikasi','Email & WhatsApp'],['Laporan','Ringkasan & ekspor']].map(function(m){return '<button class="mi" data-feat="'+m[0]+'">'+m[0]+'<small>'+m[1]+'</small></button>';}).join('')+
+  '<button class="mi" data-go="tagihan">Langganan & Tagihan<small>'+badge(s.status)+'</small></button><button class="mi" data-act="logout">Logout<small>Keluar dari akun</small></button></div></div>';},
+tagihan:function(){var s=S.sub,p=PLANS[s.plan],e=estimate(),inv=openInv(),blocked=s.status==='blocked';
+  return head('Langganan & Tagihan',churchName(),blocked?null:'dash')+'<div class="body">'+
+  (blocked?'<div class="alert a-red"><b>Akses akun diblok.</b> Tagihan '+inv.no+' belum dibayar. Semua menu dikunci sampai pembayaran diterima. Data Anda tetap aman.</div>':'')+
+  '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><span class="small muted">Paket</span><h2 style="font-size:22px">'+p.name+'</h2></div>'+badge(s.status)+'</div>'+
+  '<p class="small" style="margin:8px 0 0">'+(s.status==='trial'?'Sisa masa percobaan <b>'+days(S.today,s.trialEnd)+' hari</b> (sampai '+fd(s.trialEnd)+'). Tidak ada biaya selama trial.':
+   (s.status==='active'?'Periode '+s.periodNo+' berjalan sampai <b>'+fd(s.periodEnd)+'</b>. Tagihan berikutnya terbit pada tanggal itu.':'Jatuh tempo '+fd(inv.due)+'.'))+'</p></div>'+
+  (inv?'<div class="card" style="border:2px solid '+(blocked?'#fecaca':'#fcd9a8')+'"><h3>Invoice menunggu pembayaran</h3>'+
+    '<div class="row2"><span>No. invoice</span><b>'+inv.no+'</b></div><div class="row2"><span>Jatuh tempo</span><b>'+fd(inv.due)+'</b></div>'+
+    '<div class="row2"><span>Paket '+p.name+'</span><b>'+rp(inv.base)+'</b></div>'+(inv.extra?'<div class="row2"><span>Kelebihan '+inv.extra+' jemaat</span><b>'+rp(inv.over)+'</b></div>':'')+
+    '<div class="row2 tot"><span><b>Total</b></span><b>'+rp(inv.total)+'</b></div><div style="height:10px"></div><button class="btn" data-pay="'+inv.no+'">Bayar sekarang</button>'+
+    '<p class="small muted" style="margin:8px 0 0">QRIS, Virtual Account bank, e-wallet, atau kartu kredit/debit.</p></div>':
+    '<div class="card"><h3>Estimasi tagihan berikutnya</h3><div class="row2"><span>Paket '+p.name+'</span><b>'+rp(e.base)+'</b></div><div class="row2"><span>Jemaat aktif '+S.members.toLocaleString('id-ID')+' (kuota '+(isFinite(p.quota)?p.quota.toLocaleString('id-ID'):'tak terbatas')+')'+(e.extra?', kelebihan '+e.extra:'')+'</span><b>'+rp(e.over)+'</b></div><div class="row2 tot"><span><b>Perkiraan total</b></span><b>'+rp(e.total)+'</b></div></div>')+
+  (blocked?'<div class="card"><h3>Menu lain terkunci</h3>'+['Jemaat & Tamu','Kelompok Sel','Komunikasi','Laporan'].map(function(m){return '<div class="row2" style="opacity:.5"><span>'+m+'</span><span>🔒</span></div>';}).join('')+'</div><button class="btn sec" data-act="logout">Logout</button>':
+   '<button class="btn sec" data-go="paket">Lihat & ganti paket</button>')+
+  '<div class="card"><h3>Riwayat invoice</h3>'+(S.invoices.length?S.invoices.map(function(i){return '<div class="row2"><span>'+i.no+'<br><span class="small">'+fd(i.issued)+(i.paid?' &middot; dibayar '+fd(i.paid):'')+'</span></span><span style="text-align:right"><b>'+rp(i.total)+'</b><br><span class="pill '+(i.status==='paid'?'p-active':'p-invoiced')+'">'+(i.status==='paid'?'Lunas':'Belum bayar')+'</span></span></div>';}).join(''):'<p class="small muted" style="margin:0">Belum ada invoice.</p>')+'</div></div>';},
+paket:function(){var rec=null;['basic','plus','pro'].some(function(k){if(S.members<=PLANS[k].quota){rec=k;return true;}});if(!rec)rec='pro';
+  return head('Pilih Paket',churchName(),'tagihan')+'<div class="body"><div class="alert a-blue">Semua fitur ada di setiap paket. Jemaat aktif Anda: <b>'+S.members.toLocaleString('id-ID')+'</b>. Paket yang cukup: <b>'+PLANS[rec].name+'</b>.</div><div class="plans">'+
+  ['basic','plus','pro'].map(function(k){var p=PLANS[k],cur=S.sub.plan===k,over=S.members>p.quota;return '<div class="plan'+(k===rec?' rec':'')+'"><div style="display:flex;justify-content:space-between;align-items:center"><h3>'+p.name+'</h3><span>'+(cur?'<span class="pill p-trial">Paket Anda</span> ':'')+(k===rec?'<span class="pill" style="background:var(--navy8);color:#fff">Disarankan</span>':'')+'</span></div>'+
+   '<div class="small muted">'+qtxt(p,1)+'</div><div class="price">'+rp(p.price)+'<span class="small muted" style="font-family:Inter;font-weight:400"> /bulan</span></div>'+
+   (over?'<p class="small" style="color:var(--amber);margin:4px 0">Melebihi kuota: '+rp(p.over)+' per jemaat kelebihan.</p>':'')+
+   '<div style="height:8px"></div>'+(cur?'<button class="btn sec" disabled>Sedang dipakai</button>':'<button class="btn '+(k===rec?'':'sec')+'" data-plan="'+k+'">Pilih '+p.name+'</button>')+'</div>';}).join('')+
+  '</div><p class="small muted" style="margin:0">Perubahan paket berlaku mulai tagihan berikutnya.</p></div>';},
+bayar:function(){var inv=findInv(S.payInv);return head('Pembayaran',inv.no,'tagihan')+'<div class="body">'+
+  '<div class="alert a-amber small">Halaman ini simulasi. Di sistem asli, tombol Bayar membuka halaman pembayaran Midtrans.</div>'+
+  '<div class="card center"><span class="small muted">Total tagihan</span><h2 style="font-size:28px">'+rp(inv.total)+'</h2><span class="small muted">'+churchName()+'</span></div>'+
+  '<div class="card"><h3>Pilih metode</h3><div class="methods">'+[['qris','QRIS (semua e-wallet & m-banking)'],['va','Virtual Account (BCA, BNI, BRI, Mandiri, dll)'],['ewallet','GoPay / ShopeePay'],['card','Kartu kredit/debit (Visa, Mastercard, JCB, Amex)']].map(function(m){return '<label><input type="radio" name="m" value="'+m[0]+'"'+(S.method===m[0]?' checked':'')+'><span>'+m[1]+'</span></label>';}).join('')+'</div></div>'+
+  '<button class="btn" data-act="dopay">Bayar '+rp(inv.total)+' (simulasi)</button></div>';},
+proses:function(){var inv=findInv(S.payInv);return head('Status Pembayaran',inv.no)+'<div class="body"><div class="card center" style="padding:30px 18px"><div class="spin"></div><h3>Menunggu konfirmasi pembayaran</h3><p class="small muted">Status lunas hanya dari notifikasi resmi Midtrans (webhook) yang tanda tangannya sudah dicek.</p></div></div>';},
+status:function(){var inv=findInv(S.payInv);return head('Status Pembayaran',inv.no)+'<div class="body"><div class="card center" style="padding:30px 18px"><div class="ok">✓</div><h3>Pembayaran diterima</h3><p class="small muted">'+inv.no+' lunas via '+methodName(inv.method)+'. Akses dibuka kembali sampai <b>'+fd(S.sub.periodEnd)+'</b>.</p><p class="small muted" style="margin:0">Periode dihitung dari jatuh tempo '+fd(inv.due)+', bukan dari tanggal bayar '+fd(inv.paid)+'.</p></div><button class="btn" data-go="dash">Ke Dashboard</button><button class="btn sec" data-go="tagihan">Lihat Tagihan</button></div>';}
+};
+function fld(id,label,type,ph,err,val){return '<div class="field" id="w-'+id+'"><label for="i-'+id+'">'+label+'</label><input id="i-'+id+'" name="'+id+'" type="'+type+'" placeholder="'+ph+'" value="'+esc(val||'')+'"><span class="err">'+err+'</span></div>';}
+function findInv(no){for(var i=0;i<S.invoices.length;i++)if(S.invoices[i].no===no)return S.invoices[i];return null;}
+
+function guard(){ // aturan akses: belum login -> landing/daftar/login; diblok -> hanya halaman tagihan & bayar
+  var pub=['landing','daftar','login'];
+  if(!S.session&&pub.indexOf(S.screen)<0)S.screen='login';
+  if(S.session&&S.sub&&S.sub.status==='blocked'&&['tagihan','bayar','proses','status'].indexOf(S.screen)<0)S.screen='tagihan';
+  if(S.session&&pub.indexOf(S.screen)>=0)S.screen='dash';
+  if((S.screen==='bayar'||S.screen==='proses'||S.screen==='status')&&!findInv(S.payInv))S.screen='tagihan';
+}
+function render(){guard();$s.innerHTML=V[S.screen]()+'<div class="toast" id="toast"></div>';renderPanel();bindForms();}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},2600);}
+
+function bindForms(){
+  var fd1=document.getElementById('f-daftar');
+  if(fd1)fd1.addEventListener('submit',function(ev){ev.preventDefault();var ok=true;
+    function chk(id,cond){var w=document.getElementById('w-'+id);w.classList.toggle('bad',!cond);if(!cond)ok=false;}
+    var v=function(id){return document.getElementById('i-'+id).value.trim();};
+    chk('nama',v('nama').length>1);chk('gereja',v('gereja').length>1);chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')));chk('pw',v('pw').length>=6);
+    if(!ok)return;var plan=fd1.querySelector('input[name=paket]:checked').value;
+    S.acct={name:v('nama'),church:v('gereja'),email:v('email').toLowerCase(),pw:v('pw')};startTrial(plan);S.screen='login';save();render();toast('Akun trial dibuat. Silakan masuk.');});
+  var fl=document.getElementById('f-login');
+  if(fl)fl.addEventListener('submit',function(ev){ev.preventDefault();var e=document.getElementById('i-email').value.trim().toLowerCase(),p=document.getElementById('i-pw').value;
+    var msg=document.getElementById('login-msg');
+    if(!S.acct||S.acct.email!==e||S.acct.pw!==p){document.getElementById('w-email').classList.add('bad');return;}
+    S.session=true;
+    if(S.sub.status==='blocked'){S.screen='tagihan';save();render();toast('Login diblok: tagihan belum dibayar. Hanya halaman Tagihan yang bisa dibuka.');return;}
+    S.screen='dash';save();render();});
+}
+
+$s.addEventListener('click',function(ev){var t=ev.target.closest('[data-go],[data-act],[data-pay],[data-plan],[data-feat]');if(!t)return;ev.preventDefault();
+  if(t.dataset.go){S.screen=t.dataset.go;save();render();return;}
+  if(t.dataset.feat){toast(t.dataset.feat+': fitur ini bagian dari aplikasi inChurch (di luar demo tagihan).');return;}
+  if(t.dataset.plan){S.sub.plan=t.dataset.plan;mail('Paket diubah','Paket diubah ke '+PLANS[t.dataset.plan].name+'. Berlaku untuk tagihan berikutnya.');S.screen='tagihan';save();render();toast('Paket diubah ke '+PLANS[t.dataset.plan].name+'.');return;}
+  if(t.dataset.pay){S.payInv=t.dataset.pay;S.screen='bayar';save();render();return;}
+  var a=t.dataset.act;
+  if(a==='logout'){S.session=false;S.screen='landing';save();render();return;}
+  if(a==='dopay'){var m=($s.querySelector('input[name=m]:checked')||{}).value||'qris';S.method=m;S.screen='proses';save();render();
+    setTimeout(function(){var inv=findInv(S.payInv);if(inv&&inv.status==='unpaid')pay(inv,m);S.screen='status';save();render();},1800);}
+});
+
+// ---------- panel
+function renderPanel(){
+  document.getElementById('today').textContent=fd(S.today);
+  document.getElementById('mem').value=S.members;
+  var s=S.sub,st=document.getElementById('stat');
+  if(!s){st.innerHTML='<p class="small muted" style="margin:0">Belum ada gereja terdaftar. Mulai dari tombol <b>Bebas Pakai 60 Hari</b> di layar.</p>';}
+  else{var inv=openInv(),e=estimate();st.innerHTML='<div class="kv"><span>Gereja</span><b>'+esc(S.acct.church)+'</b></div><div class="kv"><span>Status</span>'+badge(s.status)+'</div>'+
+    '<div class="kv"><span>Paket</span><b>'+PLANS[s.plan].name+'</b></div>'+
+    (s.status==='trial'?'<div class="kv"><span>Trial berakhir</span><b>'+fd(s.trialEnd)+'</b></div>':'')+
+    (s.periodEnd?'<div class="kv"><span>Periode '+s.periodNo+' / jatuh tempo</span><b>'+fd(s.periodEnd)+'</b></div>':'')+
+    (inv?'<div class="kv"><span>Invoice terbuka</span><b>'+inv.no+' &middot; '+rp(inv.total)+'</b></div>':'<div class="kv"><span>Estimasi tagihan</span><b>'+rp(e.total)+'</b></div>')+
+    '<div class="kv"><span>Login</span><b style="color:'+(s.status==='blocked'?'var(--red)':'var(--green)')+'">'+(s.status==='blocked'?'Diblok (hanya Tagihan)':'Bisa')+'</b></div>';}
+  var jb=document.getElementById('jumpbox'),opts=[];
+  if(s&&s.status==='trial')opts.push(['Akhir trial',s.trialEnd]);
+  if(s&&s.status==='active')opts.push(['Jatuh tempo',s.periodEnd]);
+  if(s&&s.status==='invoiced')opts.push(['1 hari setelah jatuh tempo',addDays(openInv().issued,1)]);
+  if(s&&s.status==='blocked')opts.push(['+10 hari (telat bayar)',addDays(S.today,10)]);
+  jb.innerHTML=opts.length?opts.map(function(o){return '<button class="btn sm" data-to="'+o[1]+'">'+o[0]+'<br><span style="font-weight:400;font-size:11.5px">'+fd(o[1])+'</span></button>';}).join(''):'<p class="small muted" style="margin:0;grid-column:1/-1">Daftarkan gereja dulu.</p>';
+  var done={d:!!S.acct,l:!!S.acct&&(S.session||S.inbox.length>1),t:s&&s.status!=='trial'||(s&&s.periodNo>0),i:S.invoices.length>0,b:S.inbox.some(function(m){return m.subject==='Akses akun diblok';}),p:S.invoices.some(function(i){return i.status==='paid';})};
+  document.getElementById('steps').innerHTML=[['d','Daftar gereja → trial 60 hari'],['l','Masuk ke dashboard'],['t','Lompat ke akhir trial → periode berbayar'],['i','Lompat ke jatuh tempo → invoice terbit'],['b','Jangan bayar, +1 hari → login diblok'],['p','Bayar → akses dibuka, periode dari jatuh tempo']].map(function(x){return '<li class="'+(done[x[0]]?'done':'')+'">'+(done[x[0]]?'✓ ':'')+x[1]+'</li>';}).join('');
+  var ib=document.getElementById('inbox');document.getElementById('mailcount').textContent=S.inbox.length;
+  ib.innerHTML=S.inbox.length?S.inbox.map(function(m,i){return '<div class="mail'+(i<S.inbox.length-S.seenMail?' new':'')+'"><small>'+fd(m.t)+'</small><b>'+esc(m.subject)+'</b><br><span class="muted">'+esc(m.body)+'</span></div>';}).join(''):'<p class="small muted" style="margin:0">Belum ada email.</p>';
+  S.seenMail=S.inbox.length;
+}
+document.querySelector('.panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-adv],[data-to],#jump,#reset');if(!b)return;
+  if(b.id==='reset'){S=fresh();save();render();toast('Demo diulang dari awal.');return;}
+  if(b.id==='jump'){var jb=document.getElementById('jumpbox');jb.style.display=jb.style.display==='none'?'grid':'none';return;}
+  if(b.dataset.adv){advance(+b.dataset.adv);return;}
+  if(b.dataset.to){var n=days(S.today,+b.dataset.to);if(n>0)advance(n);}
+});
+document.getElementById('mem').addEventListener('change',function(){var v=Math.max(0,parseInt(this.value,10)||0);S.members=v;save();render();});
+render();
+})();
+</script>
+</body>
+</html>
